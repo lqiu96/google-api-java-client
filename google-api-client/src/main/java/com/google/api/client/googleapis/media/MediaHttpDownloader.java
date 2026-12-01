@@ -270,8 +270,8 @@ public final class MediaHttpDownloader {
    * <p>If a download was aborted mid-way due to a connection failure then users can resume the
    * download from the point where it left off.
    *
-   * <p>Use {@link #setContentRange} if you need to specify both the bytes downloaded and the last
-   * byte position.
+   * <p>Use {@link #setContentRange(long, long)} if you need to specify both the bytes downloaded
+   * and the last byte position.
    *
    * @param bytesDownloaded The total number of bytes downloaded
    */

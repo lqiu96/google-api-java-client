@@ -17,23 +17,17 @@
  *
  * <h2>Package Specification</h2>
  *
- * <p>
- * User-defined Partial JSON data models allow you to defined Plain Old Java
- * Objects (POJO's) to define how the library should parse/serialize JSON. Each
- * field that should be included must have
- * an @{@link com.google.api.client.util.Key} annotation. The field can be of
- * any visibility (private, package private, protected, or public) and must not
- * be static. By default, the field name is used as the JSON key. To override
- * this behavior, simply specify the JSON key use the optional value parameter
- * of the annotation, for example {@code @Key("name")}. Any unrecognized keys
- * from the JSON are normally simply ignored and not stored. If the ability to
- * store unknown keys is important, use
- * {@link com.google.api.client.json.GenericJson}.
+ * <p>User-defined Partial JSON data models allow you to defined Plain Old Java Objects (POJO's) to
+ * define how the library should parse/serialize JSON. Each field that should be included must have
+ * an @{@link com.google.api.client.util.Key} annotation. The field can be of any visibility
+ * (private, package private, protected, or public) and must not be static. By default, the field
+ * name is used as the JSON key. To override this behavior, simply specify the JSON key use the
+ * optional value parameter of the annotation, for example {@code @Key("name")}. Any unrecognized
+ * keys from the JSON are normally simply ignored and not stored. If the ability to store unknown
+ * keys is important, use {@link com.google.api.client.json.GenericJson}.
  *
- * <p>
- * Let's take a look at a typical partial JSON-C video feed from the YouTube
- * Data API (as specified in <a href=
- * "https://developers.google.com/youtube/v3/code_samples/?csw=1">YouTube
+ * <p>Let's take a look at a typical partial JSON-C video feed from the YouTube Data API (as
+ * specified in <a href= "https://developers.google.com/youtube/v3/code_samples/?csw=1">YouTube
  * Developer's Guide: JSON-C / JavaScript</a>)
  *
  * <pre>{@code
@@ -55,9 +49,8 @@
  *                          }]}
  * }</pre>
  *
- * <p>
- * Here's one possible way to design the Java data classes for this (each class
- * in its own Java file):
+ * <p>Here's one possible way to design the Java data classes for this (each class in its own Java
+ * file):
  *
  * <pre>{@code
  * import com.google.api.client.util.*;
@@ -87,9 +80,8 @@
  * }
  * }</pre>
  *
- * <p>
- * You can also use the @{@link com.google.api.client.util.Key} annotation to
- * defined query parameters for a URL. For example:
+ * <p>You can also use the @{@link com.google.api.client.util.Key} annotation to defined query
+ * parameters for a URL. For example:
  *
  * <pre>{@code
  * public class YouTubeUrl extends GoogleUrl {
@@ -104,10 +96,10 @@
  *     super(encodedUrl);
  *     this.alt = "jsonc";
  *   }
+ * }
  * }</pre>
  *
- * <p>
- * To work with the YouTube API, you first need to set up the {@link
+ * <p>To work with the YouTube API, you first need to set up the {@link
  * com.google.api.client.http.HttpTransport}. For example:
  *
  * <pre>{@code
@@ -125,9 +117,8 @@
  * }
  * }</pre>
  *
- * <p>
- * Now that we have a transport, we can execute a request to the YouTube API and
- * parse the result:
+ * <p>Now that we have a transport, we can execute a request to the YouTube API and parse the
+ * result:
  *
  * <pre>{@code
  * public static VideoFeed list(HttpTransport transport, YouTubeUrl url) throws IOException {
@@ -137,12 +128,11 @@
  * }
  * }</pre>
  *
- * <p>
- * If the server responds with an error the {@link
+ * <p>If the server responds with an error the {@link
  * com.google.api.client.http.HttpRequest#execute} method will throw an {@link
  * com.google.api.client.http.HttpResponseException}, which has an {@link
- * com.google.api.client.http.HttpResponse} field which can be parsed the same
- * way as a success response inside of a catch block. For example:
+ * com.google.api.client.http.HttpResponse} field which can be parsed the same way as a success
+ * response inside of a catch block. For example:
  *
  * <pre>{@code
  * try {
@@ -159,20 +149,15 @@
  * }
  * }</pre>
  *
- * <p>
- * NOTE: As you might guess, the library uses reflection to populate the
- * user-defined data model. It's not quite as fast as writing the wire format
- * parsing code yourself can potentially be, but it's a lot easier.
+ * <p>NOTE: As you might guess, the library uses reflection to populate the user-defined data model.
+ * It's not quite as fast as writing the wire format parsing code yourself can potentially be, but
+ * it's a lot easier.
  *
- * <p>
- * NOTE: If you prefer to use your favorite JSON parsing library instead (there
- * are many of them listed for example on
- * <a href="http://json.org">json.org</a>), that's supported as well. Just call
- * {@link com.google.api.client.http.HttpRequest#execute()} and parse the
- * returned byte stream.
+ * <p>NOTE: If you prefer to use your favorite JSON parsing library instead (there are many of them
+ * listed for example on <a href="http://json.org">json.org</a>), that's supported as well. Just
+ * call {@link com.google.api.client.http.HttpRequest#execute()} and parse the returned byte stream.
  *
  * @since 1.0
- *
  * @author Yaniv Inbar
  */
 package com.google.api.client.googleapis.json;

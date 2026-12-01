@@ -32,11 +32,11 @@ import java.nio.charset.Charset;
  *
  * <pre>{@code
  * static class MyNotificationCallback
- *     extends JsonNotificationCallback{@literal <}ListResponse{@literal >} {
+ *     extends JsonNotificationCallback<ListResponse> {
  *
  *   private static final long serialVersionUID = 1L;
  *
- *   {@literal @}Override
+ *   @Override
  *   protected void onNotification
  *       (StoredChannel subscription, Notification notification, ListResponse content) {
  *     switch (notification.getResourceState()) {
@@ -49,13 +49,13 @@ import java.nio.charset.Charset;
  *     }
  *   }
  *
- *    {@literal @}Override
+ *    @Override
  *    protected ObjectParser getObjectParser(Notification notification) throws IOException {
  *      return new JsonObjectParser(new GsonFactory());
  *    }
  *
- *    {@literal @}Override
- *    protected Class{@literal <}ListResponse{@literal >} getDataClass() throws IOException {
+ *    @Override
+ *    protected Class<ListResponse> getDataClass() throws IOException {
  *      return ListResponse.class;
  *    }
  * }

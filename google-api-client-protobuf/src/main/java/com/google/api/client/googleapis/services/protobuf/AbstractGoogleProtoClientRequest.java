@@ -88,7 +88,7 @@ public abstract class AbstractGoogleProtoClientRequest<T> extends AbstractGoogle
    * <p>Example usage:
    *
    * <pre>{@code
-   * request.queue(batchRequest, new BatchCallback{@literal <}SomeResponseType, Void{@literal >}() {
+   * request.queue(batchRequest, new BatchCallback<SomeResponseType, Void>() {
    *
    *   public void onSuccess(SomeResponseType content, HttpHeaders responseHeaders) {
    *     log("Success");

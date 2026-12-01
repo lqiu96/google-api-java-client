@@ -32,9 +32,10 @@ import javax.servlet.http.HttpServletResponse;
  * <p>In order to use this servlet you should create a class inheriting from {@link
  * NotificationServlet} and register the servlet in your web.xml.
  *
- * <p>It is a simple wrapper around {@link WebhookUtils#processWebhookNotification}, so if you you
- * may alternatively call that method instead from your {@link HttpServlet#doPost} with no loss of
- * functionality. <b>Example usage:</b>
+ * <p>It is a simple wrapper around {@link
+ * com.google.api.client.googleapis.extensions.servlet.notifications.WebhookUtils WebhookUtils}'s
+ * {@code processWebhookNotification}, so if you you may alternatively call that method instead from
+ * your {@link HttpServlet#doPost} with no loss of functionality. <b>Example usage:</b>
  *
  * <pre>{@code
  * public class MyNotificationServlet extends NotificationServlet {
@@ -49,16 +50,16 @@ import javax.servlet.http.HttpServletResponse;
  *
  * <b>Sample web.xml setup:</b>
  *
- * <pre>{@code
- * {@literal <}servlet{@literal >}
- * {@literal <}servlet-name{@literal >}MyNotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}servlet-class{@literal >}com.mypackage.MyNotificationServlet{@literal <}/servlet-class{@literal >}
- * {@literal <}/servlet{@literal >}
- * {@literal <}servlet-mapping{@literal >}
- * {@literal <}servlet-name{@literal >}MyNotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}url-pattern{@literal >}/notifications{@literal <}/url-pattern{@literal >}
- * {@literal <}/servlet-mapping{@literal >}
- * }</pre>
+ * <pre><code>
+ * &lt;servlet&gt;
+ * &lt;servlet-name&gt;MyNotificationServlet&lt;/servlet-name&gt;
+ * &lt;servlet-class&gt;com.mypackage.MyNotificationServlet&lt;/servlet-class&gt;
+ * &lt;/servlet&gt;
+ * &lt;servlet-mapping&gt;
+ * &lt;servlet-name&gt;MyNotificationServlet&lt;/servlet-name&gt;
+ * &lt;url-pattern&gt;/notifications&lt;/url-pattern&gt;
+ * &lt;/servlet-mapping&gt;
+ * </code></pre>
  *
  * <p>WARNING: by default it uses {@link MemoryDataStoreFactory#getDefaultInstance()} which means it
  * will NOT persist the notification channels when the servlet process dies, so it is a BAD CHOICE
@@ -66,16 +67,16 @@ import javax.servlet.http.HttpServletResponse;
  * you don't need to override it, and can simply reference it directly in your web.xml file. For
  * example:
  *
- * <pre>{@code
- * {@literal <}servlet{@literal >}
- * {@literal <}servlet-name{@literal >}NotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}servlet-class{@literal >}com.google.api.client.googleapis.extensions.servlet.notificationsNotificationServlet{@literal <}/servlet-class{@literal >}
- * {@literal <}/servlet{@literal >}
- * {@literal <}servlet-mapping{@literal >}
- * {@literal <}servlet-name{@literal >}NotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}url-pattern{@literal >}/notifications{@literal <}/url-pattern{@literal >}
- * {@literal <}/servlet-mapping{@literal >}
- * }</pre>
+ * <pre><code>
+ * &lt;servlet&gt;
+ * &lt;servlet-name&gt;NotificationServlet&lt;/servlet-name&gt;
+ * &lt;servlet-class&gt;com.google.api.client.googleapis.extensions.servlet.notificationsNotificationServlet&lt;/servlet-class&gt;
+ * &lt;/servlet&gt;
+ * &lt;servlet-mapping&gt;
+ * &lt;servlet-name&gt;NotificationServlet&lt;/servlet-name&gt;
+ * &lt;url-pattern&gt;/notifications&lt;/url-pattern&gt;
+ * &lt;/servlet-mapping&gt;
+ * </code></pre>
  *
  * @author Yaniv Inbar
  * @since 1.16

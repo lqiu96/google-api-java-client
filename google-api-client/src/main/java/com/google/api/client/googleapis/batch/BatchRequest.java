@@ -223,8 +223,9 @@ public final class BatchRequest {
    * Executes all queued HTTP requests in a single call, parses the responses and invokes callbacks.
    *
    * <p>Calling {@link #execute()} executes and clears the queued requests. This means that the
-   * {@link BatchRequest} object can be reused to {@link #queue} and {@link #execute()} requests
-   * again.
+   * {@link BatchRequest} object can be reused to {@link
+   * #queue(com.google.api.client.http.HttpRequest,java.lang.Class,java.lang.Class,com.google.api.client.googleapis.batch.BatchCallback)
+   * #queue} and {@link #execute()} requests again.
    */
   public void execute() throws IOException {
     boolean retryAllowed;

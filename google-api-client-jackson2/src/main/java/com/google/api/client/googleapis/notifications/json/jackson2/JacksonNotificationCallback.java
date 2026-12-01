@@ -31,13 +31,13 @@ import com.google.api.client.util.Beta;
  *
  * <pre>{@code
  * static class MyNotificationCallback
- *     extends JacksonNotificationCallback{@literal <}ListResponse{@literal >} {
+ *     extends JacksonNotificationCallback<ListResponse> {
  *
  *   private static final long serialVersionUID = 1L;
  *
- *   {@literal @}Override
+ *   @Override
  *   protected void onNotification(StoredChannel channel,
- *       TypedNotification{@literal <}ListResponse{@literal >} notification) {
+ *       TypedNotification<ListResponse> notification) {
  *     ListResponse content = notification.getContent();
  *     switch (notification.getResourceState()) {
  *     case ResourceStates.SYNC:
@@ -49,8 +49,8 @@ import com.google.api.client.util.Beta;
  *    }
  *   }
  *
- *   {@literal @}Override
- *   protected Class{@literal <}ListResponse{@literal >} getDataClass() throws IOException {
+ *   @Override
+ *   protected Class<ListResponse> getDataClass() throws IOException {
  *     return ListResponse.class;
  *   }
  * }

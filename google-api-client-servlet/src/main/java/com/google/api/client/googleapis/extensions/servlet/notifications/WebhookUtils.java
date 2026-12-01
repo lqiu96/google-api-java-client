@@ -52,9 +52,9 @@ public final class WebhookUtils {
    * Utility method to process the webhook notification from {@link HttpServlet#doPost} by finding
    * the notification channel in the given data store factory.
    *
-   * <p>It is a wrapper around {@link #processWebhookNotification(HttpServletRequest,
-   * HttpServletResponse, DataStore)} that uses the data store from {@link
-   * StoredChannel#getDefaultDataStore(DataStoreFactory)}.
+   * <p>It is a wrapper around {@link
+   * #processWebhookNotification(HttpServletRequest,HttpServletResponse,DataStore)} that uses the
+   * data store from {@link StoredChannel#getDefaultDataStore(DataStoreFactory)}.
    *
    * @param req an {@link HttpServletRequest} object that contains the request the client has made
    *     of the servlet

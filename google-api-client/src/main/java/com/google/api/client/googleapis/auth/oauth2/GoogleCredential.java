@@ -66,8 +66,8 @@ import java.util.Collections;
  * flow (with or without impersonating a user).
  *
  * <p>If all you have is an access token, you simply pass the {@link TokenResponse} to the
- * credential using {@link Builder#setFromTokenResponse(TokenResponse)}. Google credential uses
- * {@link BearerToken#authorizationHeaderAccessMethod()} as the access method. Sample usage:
+ * credential using {@link #setFromTokenResponse(TokenResponse)}. Google credential uses {@link
+ * BearerToken#authorizationHeaderAccessMethod()} as the access method. Sample usage:
  *
  * <pre>{@code
  * public static GoogleCredential createCredentialWithAccessTokenOnly(TokenResponse tokenResponse) {
@@ -77,10 +77,11 @@ import java.util.Collections;
  *
  * <p>If you have a refresh token, it is similar to the case of access token only, but you
  * additionally need to pass the credential the client secrets using {@link
- * Builder#setClientSecrets(GoogleClientSecrets)} or {@link Builder#setClientSecrets(String,
- * String)}. Google credential uses {@link GoogleOAuthConstants#TOKEN_SERVER_URL} as the token
- * server URL, and {@link ClientParametersAuthentication} with the client ID and secret as the
- * client authentication. Sample usage:
+ * GoogleCredential.Builder#setClientSecrets(GoogleClientSecrets)} or {@link
+ * GoogleCredential.Builder#setClientSecrets(String,String)}. Google credential uses {@link
+ * GoogleOAuthConstants#TOKEN_SERVER_URL} as the token server URL, and {@link
+ * ClientParametersAuthentication} with the client ID and secret as the client authentication.
+ * Sample usage:
  *
  * <pre>{@code
  * public static GoogleCredential createCredentialWithRefreshToken(
@@ -97,9 +98,9 @@ import java.util.Collections;
  * <p>The <a href= "https://developers.google.com/accounts/docs/OAuth2ServiceAccount">service
  * account flow</a> is used when you want to access data owned by your client application. You
  * download the private key in a {@code .p12} file from the Google APIs Console. Use {@link
- * Builder#setServiceAccountId(String)}, {@link
- * Builder#setServiceAccountPrivateKeyFromP12File(File)}, and {@link
- * Builder#setServiceAccountScopes(Collection)}. Sample usage:
+ * GoogleCredential.Builder#setServiceAccountId(String)}, {@link
+ * GoogleCredential.Builder#setServiceAccountPrivateKeyFromP12File(File)}, and {@link
+ * GoogleCredential.Builder#setServiceAccountScopes(Collection)}. Sample usage:
  *
  * <pre>{@code
  * public static GoogleCredential createCredentialForServiceAccount(HttpTransport transport,
@@ -114,7 +115,7 @@ import java.util.Collections;
  *
  * <p>You can also use the service account flow to impersonate a user in a domain that you own. This
  * is very similar to the service account flow above, but you additionally call {@link
- * Builder#setServiceAccountUser(String)}. Sample usage:
+ * GoogleCredential.Builder#setServiceAccountUser(String)}. Sample usage:
  *
  * <pre>{@code
  * public static GoogleCredential createCredentialForServiceAccountImpersonateUser
@@ -133,7 +134,7 @@ import java.util.Collections;
  * }</pre>
  *
  * <p>If you need to persist the access token in a data store, use {@link DataStoreFactory} and
- * {@link Builder#addRefreshListener(CredentialRefreshListener)} with {@link
+ * {@link GoogleCredential.Builder#addRefreshListener(CredentialRefreshListener)} with {@link
  * DataStoreCredentialRefreshListener}.
  *
  * <p>If you have a custom request initializer, request execute interceptor, or unsuccessful
@@ -209,8 +210,8 @@ public class GoogleCredential extends Credential {
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns a credential defined by a Json file.
@@ -218,8 +219,9 @@ public class GoogleCredential extends Credential {
    * @param credentialStream the stream with the credential definition.
    * @return the credential defined by the credentialStream.
    * @throws IOException if the credential cannot be created from the stream.
-   * @deprecated This method is being deprecated because of a potential security risk.
-   *    Please use {@link <a href="https://cloud.google.com/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials">GoogleCredentials</a> instead.
+   * @deprecated This method is being deprecated because of a potential security risk. Please use <a
+   *     href="https://cloud.google.com/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials">GoogleCredentials</a>
+   *     instead.
    */
   @Beta
   @Deprecated
@@ -241,8 +243,8 @@ public class GoogleCredential extends Credential {
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns a credential defined by a Json file.
@@ -250,8 +252,9 @@ public class GoogleCredential extends Credential {
    * @param credentialStream the stream with the credential definition.
    * @return the credential defined by the credentialStream.
    * @throws IOException if the credential cannot be created from the stream.
-   * @deprecated This method is being deprecated because of a potential security risk.
-   *    Please use {@link <a href="https://cloud.google.com/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials">GoogleCredentials</a> instead.
+   * @deprecated This method is being deprecated because of a potential security risk. Please use <a
+   *     href="https://cloud.google.com/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials">GoogleCredentials</a>
+   *     instead.
    */
   @Beta
   @Deprecated
@@ -321,7 +324,7 @@ public class GoogleCredential extends Credential {
   /**
    * Constructor with the ability to access protected resources, but not refresh tokens.
    *
-   * <p>To use with the ability to refresh tokens, use {@link Builder}.
+   * <p>To use with the ability to refresh tokens, use {@link GoogleCredential.Builder}.
    */
   public GoogleCredential() {
     this(new Builder());

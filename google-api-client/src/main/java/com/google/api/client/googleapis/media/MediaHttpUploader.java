@@ -66,7 +66,7 @@ import java.util.Arrays;
  * thrown. Starting with version 1.15 back-off is disabled and there is no retry on I/O exception by
  * default.
  *
- * <p>Upgrade warning: in prior version 1.16 {@link #serverErrorCallback} was public but starting
+ * <p>Upgrade warning: in prior version 1.16 {@code serverErrorCallback} was public but starting
  * with version 1.17 it has been removed from the public API, and changed to be package private.
  *
  * <p>Implementation is not thread-safe.

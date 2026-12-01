@@ -30,13 +30,13 @@ import java.io.IOException;
  *
  * <pre>{@code
  * static class MyNotificationCallback
- *     extends JsonNotificationCallback{@literal <}ListResponse{@literal >} {
+ *     extends JsonNotificationCallback<ListResponse> {
  *
  *   private static final long serialVersionUID = 1L;
  *
- *   {@literal @}Override
+ *   @Override
  *   protected void onNotification(StoredChannel channel,
- *       TypedNotification{@literal <}ListResponse{@literal >} notification) {
+ *       TypedNotification<ListResponse> notification) {
  *     ListResponse content = notification.getContent();
  *     switch (notification.getResourceState()) {
  *       case ResourceStates.SYNC:
@@ -48,13 +48,13 @@ import java.io.IOException;
  *    }
  *   }
  *
- *   {@literal @}Override
+ *   @Override
  *   protected JsonFactory getJsonFactory() throws IOException {
  *     return new GsonFactory();
  *   }
  *
- *   {@literal @}Override
- *   protected Class{@literal <}ListResponse{@literal >} getDataClass() throws IOException {
+ *   @Override
+ *   protected Class<ListResponse> getDataClass() throws IOException {
  *     return ListResponse.class;
  *   }
  * }

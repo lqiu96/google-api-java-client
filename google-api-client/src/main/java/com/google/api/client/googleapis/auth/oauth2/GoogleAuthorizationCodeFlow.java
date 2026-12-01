@@ -54,8 +54,9 @@ import java.util.Collection;
  * <p>The default for the {@code approval_prompt} and {@code access_type} parameters is {@code
  * null}. For web applications that means {@code "approval_prompt=auto&access_type=online"} and for
  * installed applications that means {@code "approval_prompt=force&access_type=offline"}. To
- * override the default, you need to explicitly call {@link Builder#setApprovalPrompt(String)} and
- * {@link Builder#setAccessType(String)}.
+ * override the default, you need to explicitly call {@link
+ * GoogleAuthorizationCodeFlow.Builder#setApprovalPrompt(String)} and {@link
+ * GoogleAuthorizationCodeFlow.Builder#setAccessType(String)}.
  *
  * @author Yaniv Inbar
  * @since 1.7

@@ -32,7 +32,7 @@ import java.io.Serializable;
  *
  *   private static final long serialVersionUID = 1L;
  *
- *   {@literal @}Override
+ *   @Override
  *   public void onNotification(StoredChannel storedChannel, UnparsedNotification notification) {
  *     String contentType = notification.getContentType();
  *     InputStream contentStream = notification.getContentStream();

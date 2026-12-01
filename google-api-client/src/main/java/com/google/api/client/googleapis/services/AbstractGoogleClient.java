@@ -151,8 +151,8 @@ public abstract class AbstractGoogleClient {
   /**
    * Check that the User configured universe domain matches the Credentials' universe domain. This
    * uses the HttpRequestInitializer to get the Credentials and is enforced that the
-   * HttpRequestInitializer is of the {@see <a
-   * href="https://github.com/googleapis/google-auth-library-java/blob/main/oauth2_http/java/com/google/auth/http/HttpCredentialsAdapter.java">HttpCredentialsAdapter</a>}
+   * HttpRequestInitializer is of the <a
+   * href="https://github.com/googleapis/google-auth-library-java/blob/main/oauth2_http/java/com/google/auth/http/HttpCredentialsAdapter.java">HttpCredentialsAdapter</a>
    * from the google-auth-library.
    *
    * <p>To use a non-GDU Credentials, you must use the HttpCredentialsAdapter class.

@@ -39,34 +39,34 @@ import java.io.IOException;
  *
  * <p>If you want to implement custom logic, extend it like this:
  *
- * <pre>{@code
+ * <pre><code>
  * public static class MyRequestInitializer extends CommonGoogleClientRequestInitializer {
  *
- *   {@literal @}Override
+ *   &#64;Override
  *   public void initialize
- *       (AbstractGoogleClientRequest{@literal <}?{@literal >} request) throws IOException {
+ *       (AbstractGoogleClientRequest&lt;?&gt; request) throws IOException {
  *     // custom logic
  *   }
  * }
- * }</pre>
+ * </code></pre>
  *
  * <p>Finally, to set the key and userIp parameters and insert custom logic, extend it like this:
  *
- * <pre>{@code
+ * <pre><code>
  * public static class MyRequestInitializer2 extends CommonGoogleClientRequestInitializer {
  *
  *   public MyRequestInitializer2() {
  *     super(KEY, USER_IP);
  *   }
  *
- *   {@literal @}Override
+ *   &#64;Override
  *   public void initialize
- *       (AbstractGoogleClientRequest{@literal <}?{@literal >} request) throws IOException {
+ *       (AbstractGoogleClientRequest&lt;?&gt; request) throws IOException {
  *     super.initialize(request); // must be called to set the key and userIp parameters
  *     // insert some additional logic
  *   }
  * }
- * }</pre>
+ * </code></pre>
  *
  * <p>Subclasses should be thread-safe.
  *

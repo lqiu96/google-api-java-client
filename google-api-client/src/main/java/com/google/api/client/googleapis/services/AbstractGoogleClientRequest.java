@@ -308,8 +308,9 @@ public abstract class AbstractGoogleClientRequest<T> extends GenericData {
   /**
    * Sets the HTTP headers used for the Google client request.
    *
-   * <p>These headers are set on the request after {@link #buildHttpRequest} is called, this means
-   * that {@link HttpRequestInitializer#initialize} is called first.
+   * <p>These headers are set on the request after {@link
+   * AbstractGoogleClientRequest#buildHttpRequest()} is called, this means that {@link
+   * HttpRequestInitializer#initialize} is called first.
    *
    * <p>Overriding is only supported for the purpose of calling the super implementation and
    * changing the return type, but nothing else.

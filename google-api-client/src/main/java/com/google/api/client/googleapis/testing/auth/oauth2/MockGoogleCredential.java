@@ -50,8 +50,9 @@ public class MockGoogleCredential extends GoogleCredential {
    *
    * <p>By default, a standard {@link MockHttpTransport} is supplied. For simple tests in which
    * 'refresh' methods are called but the request/response isn't used {@link
-   * #newMockHttpTransportWithSampleTokenResponse()} provides a minimal implementation. For more
-   * complex tests which check request/response behavior prefer MockTokenServerTransport.
+   * MockGoogleCredential#newMockHttpTransportWithSampleTokenResponse()} provides a minimal
+   * implementation. For more complex tests which check request/response behavior prefer
+   * MockTokenServerTransport.
    */
   @Beta
   public static class Builder extends GoogleCredential.Builder {

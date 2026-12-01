@@ -17,7 +17,6 @@ package com.google.api.client.googleapis.javanet;
 import com.google.api.client.googleapis.GoogleUtils;
 import com.google.api.client.googleapis.mtls.MtlsProvider;
 import com.google.api.client.googleapis.mtls.MtlsUtils;
-import com.google.api.client.googleapis.util.Utils;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.util.Beta;
 import java.io.IOException;
@@ -29,8 +28,9 @@ import java.security.KeyStore;
  *
  * @since 1.14
  * @author Yaniv Inbar
- * @deprecated This legacy HttpTransport implementation is no longer being maintained.
- *    Please use {@link <a href="https://docs.cloud.google.com/java/docs/reference/google-http-client/latest/com.google.api.client.http.javanet.NetHttpTransport">NetHttpTransport</a> instead.
+ * @deprecated This legacy HttpTransport implementation is no longer being maintained. Please use <a
+ *     href="https://docs.cloud.google.com/java/docs/reference/google-http-client/latest/com.google.api.client.http.javanet.NetHttpTransport">NetHttpTransport</a>
+ *     instead.
  */
 @Deprecated
 public class GoogleNetHttpTransport {
@@ -40,7 +40,8 @@ public class GoogleNetHttpTransport {
    * GoogleUtils#getCertificateTrustStore()} for the trusted certificates using {@link
    * com.google.api.client.http.javanet.NetHttpTransport.Builder#trustCertificates(KeyStore)}. If
    * `GOOGLE_API_USE_CLIENT_CERTIFICATE` environment variable is set to "true", and the default
-   * client certificate key store from {@link Utils#loadDefaultMtlsKeyStore()} is not null, then the
+   * client certificate key store from {@link
+   * com.google.api.client.googleapis.mtls.MtlsProvider#getKeyStore()} is not null, then the
    * transport uses the default client certificate and is mutual TLS.
    *
    * <p>This helper method doesn't provide for customization of the {@link NetHttpTransport}, such

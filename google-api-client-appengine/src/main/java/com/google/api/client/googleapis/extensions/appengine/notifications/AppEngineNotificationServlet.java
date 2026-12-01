@@ -17,7 +17,6 @@ package com.google.api.client.googleapis.extensions.appengine.notifications;
 import com.google.api.client.extensions.appengine.datastore.AppEngineDataStoreFactory;
 import com.google.api.client.googleapis.extensions.servlet.notifications.WebhookUtils;
 import com.google.api.client.util.Beta;
-import com.google.api.client.util.store.DataStoreFactory;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -32,21 +31,21 @@ import javax.servlet.http.HttpServletResponse;
  * optionally extend {@link AppEngineNotificationServlet} with custom behavior.
  *
  * <p>It is a simple wrapper around {@link
- * WebhookUtils#processWebhookNotification(HttpServletRequest, HttpServletResponse,
- * DataStoreFactory)} that uses {@link AppEngineDataStoreFactory#getDefaultInstance()}, so you may
- * alternatively call that method instead from your {@link HttpServlet#doPost} with no loss of
- * functionality. <b>Sample web.xml setup:</b>
+ * com.google.api.client.googleapis.extensions.servlet.notifications.WebhookUtils#processWebhookNotification(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,com.google.api.client.util.store.DataStoreFactory)}
+ * that uses {@link AppEngineDataStoreFactory#getDefaultInstance()}, so you may alternatively call
+ * that method instead from your {@link HttpServlet#doPost} with no loss of functionality. <b>Sample
+ * web.xml setup:</b>
  *
- * <pre>{@code
- * {@literal <}servlet{@literal >}
- * {@literal <}servlet-name{@literal >}AppEngineNotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}servlet-class{@literal >}com.google.api.client.googleapis.extensions.appengine.notifications.AppEngineNotificationServlet{@literal <}/servlet-class{@literal >}
- * {@literal <}/servlet{@literal >}
- * {@literal <}servlet-mapping{@literal >}
- * {@literal <}servlet-name{@literal >}AppEngineNotificationServlet{@literal <}/servlet-name{@literal >}
- * {@literal <}url-pattern{@literal >}/notifications{@literal <}/url-pattern{@literal >}
- * {@literal <}/servlet-mapping{@literal >}
- * }</pre>
+ * <pre><code>
+ * &lt;servlet&gt;
+ * &lt;servlet-name&gt;AppEngineNotificationServlet&lt;/servlet-name&gt;
+ * &lt;servlet-class&gt;com.google.api.client.googleapis.extensions.appengine.notifications.AppEngineNotificationServlet&lt;/servlet-class&gt;
+ * &lt;/servlet&gt;
+ * &lt;servlet-mapping&gt;
+ * &lt;servlet-name&gt;AppEngineNotificationServlet&lt;/servlet-name&gt;
+ * &lt;url-pattern&gt;/notifications&lt;/url-pattern&gt;
+ * &lt;/servlet-mapping&gt;
+ * </code></pre>
  *
  * @author Yaniv Inbar
  * @since 1.16

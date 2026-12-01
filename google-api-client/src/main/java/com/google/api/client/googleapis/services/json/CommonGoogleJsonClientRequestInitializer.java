@@ -42,33 +42,33 @@ import java.io.IOException;
  *
  * <p>If you want to implement custom logic, extend it like this:
  *
- * <pre>{@code
+ * <pre><code>
  * public static class MyRequestInitializer extends CommonGoogleJsonClientRequestInitializer {
  *
- *   {@literal @}Override
- *   public void initialize(AbstractGoogleJsonClientRequest{@literal <}?{@literal >} request)
+ *   &#64;Override
+ *   public void initialize(AbstractGoogleJsonClientRequest&lt;?&gt; request)
  *     throws IOException {
  *     // custom logic
  *   }
  * }
- * }</pre>
+ * </code></pre>
  *
  * <p>Finally, to set the key and userIp parameters and insert custom logic, extend it like this:
  *
- * <pre>{@code
+ * <pre><code>
  * public static class MyKeyRequestInitializer extends CommonGoogleJsonClientRequestInitializer {
  *
  *   public MyKeyRequestInitializer() {
  *     super(KEY, USER_IP);
  *   }
  *
- *   {@literal @}Override
+ *   &#64;Override
  *   public void initializeJsonRequest
- *       (AbstractGoogleJsonClientRequest{@literal <}?{@literal >} request) throws IOException {
+ *       (AbstractGoogleJsonClientRequest&lt;?&gt; request) throws IOException {
  *     // custom logic
  *   }
  * }
- * }</pre>
+ * </code></pre>
  *
  * <p>Subclasses should be thread-safe.
  *
